@@ -1749,6 +1749,13 @@ KickC includes a runtime library for 8-bit systems:
   - **Memory Footprint:** The loader driver uses Zero-Page addresses `$E0..$EB` for internal buffer and communication pointers. These are protected against compiler register allocation via `#pragma reserve_zp_range(0xe0, 0xeb)`.
 - **`<c64-mouse.h>`:** Commodore 1351 mouse driver with joystick fallback (`mouse_init`, `mouse_poll`).
 - **`<reu.h>`:** Commodore 17xx RAM Expansion Unit DMA transfer routines.
+- **`<c64u.h>`:** Comprehensive Commodore 64 Ultimate (C64U) & Ultimate 64 hardware library (see [C64U Hardware Reference](c64u.md)):
+  - **`<c64u-turbo.h>`:** Dynamic CPU turbo control up to 64 MHz (`$D030`, `$D031`), badline/sprite-DMA stall suppression, SuperCPU turbo registers (`$D07A`/`$D07B`/`$D0BC`), and 48 MHz vs. 64 MHz speed detection.
+  - **`<c64u-mem.h>`:** 16 MB REU (`<reu.h>`), GeoRAM (`$DE00–$DEFF`, `$DFFE–$DFFF`), and EasyFlash (`$DE00`/`$DE02`/`$DF00`).
+  - **`<c64u-audio.h>`:** Multi-SID / UltiSID mapping helpers (`$D400–$D7E0`) and 7-channel Ultimate Audio hardware DMA PCM sampler (`$DF20–$DFFF`).
+  - **`<c64u-uci.h>`:** Ultimate Command Interface (`$DF1B–$DF1F` / `$DE1B–$DE1F`) with Ultimate DOS, Network (TCP/UDP), Control & runtime RGB Palette, Software IEC, and HTTP client targets.
+  - **`<c64u-acia.h>`:** MOS 6551 ACIA (SwiftLink/Turbo232) serial communication and Hayes AT modem bridge.
+  - Hardware debug register (`$D7FF`) and C64U hardware detection.
 
 ## 2.12 Comparison with Standard C
 
